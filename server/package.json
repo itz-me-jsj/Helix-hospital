@@ -1,0 +1,20 @@
+{
+  "name": "helix-hospital-server",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "node setup.js",
+    "upgrade": "node setup.js --upgrade",
+    "start": "node server.js",
+    "start:admin": "node server.js --admin-only",
+    "test": "node --test test/*.test.js",
+    "test:api": "node --test test/api.integration.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0"
+  }
+}

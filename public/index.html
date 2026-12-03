@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Helix Hospital: book a doctor online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=landing-phone-2">
+</head>
+<body class="landing-page">
+
+  <!-- NAV -->
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <!-- Helix DNA logo -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1a5632"/>
+          <path d="M12 10C12 10 16 12 18 14C20 16 24 18 24 18C24 18 20 20 18 22C16 24 12 26 12 26" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M24 10C24 10 20 12 18 14C16 16 12 18 12 18C12 18 16 20 18 22C20 24 24 26 24 26" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="12" cy="14" r="1.4" fill="white"/>
+          <circle cx="24" cy="22" r="1.4" fill="white"/>
+          <circle cx="18" cy="18" r="1.4" fill="rgba(255,255,255,0.7)"/>
+        </svg>
+        Helix Hospital
+      </a>
+      <nav class="links" id="nav"></nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ═══ HERO ══════════════════════════════════════════════════════════ -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+
+        <!-- Left copy -->
+        <div class="hero-copy">
+          <h1>Outpatient appointments</h1>
+          <p class="lead">Find a specialist in Chennai and choose an available consultation time up to seven days ahead.</p>
+          <div class="actions">
+            <a class="btn" id="hero-booking" href="/auth.html#register">Register as a patient &rarr;</a>
+            <a class="btn ghost" href="#doctors">See our doctors</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="slip hero-slip" aria-label="Sample appointment slip">
+            <div class="slip-masthead">Sample appointment slip</div>
+            <div class="body">
+              <span class="id">APT-000042</span>
+              <h3>Dr. Arun Kumar</h3>
+              <p class="muted">General Medicine</p>
+              <dl>
+                <dt>Date</dt><dd>Friday, 27 November</dd>
+                <dt>Time</dt><dd>9:20 am – 9:40 am</dd>
+                <dt>Patient</dt><dd>Ravi Shankar</dd>
+              </dl>
+            </div>
+            <div class="tear"></div>
+            <div class="foot">
+              <span>Patient ID <span class="id">PAT-000001-8</span></span>
+              <span>Bring this slip</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="block" id="doctors">
+      <div class="wrap">
+        <div class="doctors-header">
+          <h2>Find a doctor</h2>
+          <a class="btn ghost small" href="/auth.html">Log in to book &rarr;</a>
+        </div>
+        <label class="mobile-specialty" for="mobile-specialty">Specialty <select id="mobile-specialty"><option value="All">Featured doctors</option></select></label>
+        <div class="spec-filter-chips" id="main-doc-filters" style="margin-top:16px">
+          <button type="button" class="spec-filter-chip active" data-filter="All">Featured doctors</button>
+        </div>
+        <div class="doc-cards-apollo" id="doctor-list">
+          <p class="muted" style="padding:20px 0">Loading doctors…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="how">
+      <div class="wrap">
+        <h2>How booking works</h2>
+        <div class="steps">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Register</h3>
+            <p class="muted">Add your details and the email you will log in with. You receive a patient ID that stays with you across all visits.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Choose a doctor &amp; time</h3>
+            <p class="muted">Choose a specialty and an available time. Confirm your appointment to reserve it.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Print your slip</h3>
+            <p class="muted">Every booking gets a unique appointment ID. Print the slip or save it as PDF. Bring it on the day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CLINICAL FACILITIES & SERVICES ═════════════════════════════════ -->
+    <section class="block" id="services" style="background:var(--surface)">
+      <div class="wrap">
+        <h2>Hospital facilities</h2>
+        <div class="facilities-grid">
+          <div class="facility-card">
+            <div class="facility-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M12 7v6m-3-3h6"/></svg></div>
+            <h3>Outpatient Clinics</h3>
+            <p>10 specialized consultation suites staffed by senior physicians and consultant specialists.</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/></svg></div>
+            <h3>Diagnostic Labs</h3>
+            <p>On-site pathology, biochemistry, ECG, and digital imaging with 24-hour result turnarounds.</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM8 13l3 3 5-5"/></svg></div>
+            <h3>Appointment check-in</h3>
+            <p>Walk straight to your doctor's cabin with your digital or printed appointment slip.</p>
+          </div>
+          <div class="facility-card">
+            <div class="facility-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.5c0 4.3-8.8 10.5-8.8 10.5S3.2 12.8 3.2 8.5a4.5 4.5 0 0 1 8.8-1 4.5 4.5 0 0 1 8.8 1Z M9 11h6m-3-3v6"/></svg></div>
+            <h3>24/7 Emergency Care</h3>
+            <p>Dedicated trauma and acute medical response team ready around the clock.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ═══ RULES ══════════════════════════════════════════════════════════ -->
+    <section class="block rules-section">
+      <div class="wrap rules-grid">
+        <div class="rules-left">
+          <h2>Booking rules</h2>
+          <a class="btn" href="/auth.html#register">Get started &rarr;</a>
+        </div>
+        <div class="rules-right">
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="13" rx="2" stroke="#1a5632" stroke-width="1.5"/><path d="M3 8h14M7 2v3M13 2v3" stroke="#1a5632" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3>7-day window</h3>
+              <p class="muted">Book any slot from today up to seven days ahead. The calendar updates live so you only see what is actually free.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="#1a5632" stroke-width="1.5"/><path d="M10 6v4l2.5 2.5" stroke="#1a5632" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <h3>24-hour cutoff</h3>
+              <p class="muted">Cancel or reschedule up to 24 hours before your appointment. After that, please contact the hospital directly.</p>
+            </div>
+          </div>
+          <div class="rule-item">
+            <div class="rule-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 10h10M10 5v10" stroke="#1a5632" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="#1a5632" stroke-width="1.5"/></svg>
+            </div>
+            <div>
+              <h3>No overlapping slots</h3>
+              <p class="muted">The system prevents you from booking two appointments at overlapping times with any doctor.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="/" style="font-size:1rem;gap:8px">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#1a5632"/>
+          <path d="M12 10C12 10 16 12 18 14C20 16 24 18 24 18C24 18 20 20 18 22C16 24 12 26 12 26" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M24 10C24 10 20 12 18 14C16 16 12 18 12 18C12 18 16 20 18 22C20 24 24 26 24 26" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        Helix Hospital
+      </a>
+      <span>Helix Hospital is a portfolio project. All doctors and patients are demo data.</span>
+    </div>
+  </footer>
+
+  <script src="/js/common.js?v=recovery-1"></script>
+  <script>
+    async function initializeHome() {
+    const saved = session.get();
+    if (saved?.role === 'patient') {
+      try {
+        const response = await fetch('/api/me', { headers: { Authorization: 'Bearer ' + saved.token }, signal: AbortSignal.timeout(5000) });
+        if (response.status === 401 && session.get()?.token === saved.token) session.clear();
+      } catch { /* Keep the session available during connection errors. */ }
+    }
+    renderNav();
+    if (session.get()?.role === 'patient') {
+      const booking = document.getElementById('hero-booking');
+      booking.href = '/app.html#book';
+      booking.textContent = 'Book an appointment';
+      const directoryBooking = document.querySelector('.doctors-header a');
+      directoryBooking.href = booking.href;
+      directoryBooking.textContent = 'Open booking';
+    }
+    loadDirectory();
+    }
+    async function loadDirectory() {
+      const box = document.getElementById('doctor-list');
+      box.innerHTML = '<p class="muted" role="status">Loading doctors…</p>';
+      try {
+        const allDocs = await api('GET', '/doctors');
+        const doctorsById = new Map(allDocs.map((doctor) => [doctor.id, doctor]));
+        const defaultIds = [...allDocs].sort((a, b) => a.id - b.id).slice(0, 12).map(({ id }) => id);
+        let featuredIds = defaultIds;
+        let refreshVersion = 0;
+
+        async function refreshFeatured() {
+          const current = ++refreshVersion;
+          const path = '/api/homepage/doctors';
+          try {
+            let response = await fetch(path, { cache: 'no-store' });
+            // During local development the two listeners can be restarted separately.
+            if (response.status === 404 && ['localhost', '127.0.0.1'].includes(location.hostname)) {
+              const adminOrigin = new URL(location.origin);
+              adminOrigin.port = '5001';
+              response = await fetch(new URL(path, adminOrigin), { cache: 'no-store', credentials: 'omit' });
+            }
+            if (!response.ok) return;
+            const ids = await response.json();
+            if (current !== refreshVersion || !Array.isArray(ids)) return;
+            featuredIds = ids.slice(0, 12);
+            if (activeFilter === 'All') renderCards();
+          } catch {
+            // Keep the last known selection if the directory is temporarily unreachable.
+          }
+        }
+        const specialties = [...new Set(allDocs.map(d => d.specialization).filter(Boolean))].sort();
+        const mobileFilter = document.getElementById('mobile-specialty');
+        for (const specialty of specialties) {
+          mobileFilter.add(new Option(specialty, specialty));
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'spec-filter-chip';
+          chip.dataset.filter = chip.textContent = specialty;
+          document.getElementById('main-doc-filters').append(chip);
+        }
+        let activeFilter = 'All';
+
+        function renderCards() {
+          const docs = activeFilter === 'All'
+            ? featuredIds.map(id => doctorsById.get(id)).filter(Boolean)
+            : allDocs.filter(d => d.specialization === activeFilter);
+          box.innerHTML = docs.length
+            ? docs.map((d) => `
+              <div class="apollo-card">
+                <div class="apollo-card-main">
+                  ${docAvatarSvg(d.name, d.specialization)}
+                  <div class="apollo-info">
+                    <div class="apollo-header">
+                      <h3 class="apollo-name">${esc(d.name)}</h3>
+                      <span class="exp-badge">${d.experience_years || 12}+ Yrs</span>
+                    </div>
+                    <div class="apollo-spec">${esc(d.specialization)}${d.department ? ' &bull; ' + esc(d.department) : ''}</div>
+                    <div class="apollo-meta-line">
+                      <span class="apollo-qual" title="${esc(d.qualifications || 'MBBS, MD')}">${esc(d.qualifications || 'MBBS, MD')}</span>
+                    </div>
+                    <div class="apollo-loc">
+                      <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1C4.79 1 3 2.79 3 5C3 8 7 13 7 13C7 13 11 8 11 5C11 2.79 9.21 1 7 1Z" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="5" r="1.5" fill="currentColor"/></svg>
+                      <span>${esc(d.location || 'Helix Hospital, Chennai')}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="apollo-actions">
+                  ${d.public_bookable === false
+                    ? '<span class="apollo-btn booking-unavailable">Not available for booking</span>'
+                    : `<a class="apollo-btn primary" href="${session.get()?.role === 'patient' ? '/app.html#book/' : '/auth.html?doctor='}${encodeURIComponent(d.id)}">
+                    Book &nearr;
+                  </a>`}
+                  <a class="apollo-btn secondary" href="tel:+914440001234">
+                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M12.5 10.2V11.8C12.5 12.3 12 12.8 11.5 12.8C5.7 12.8 1.2 8.3 1.2 2.5C1.2 2 1.7 1.5 2.2 1.5H3.8C4.3 1.5 4.7 1.9 4.8 2.3C4.9 3.1 5.2 3.9 5.6 4.6C5.8 4.9 5.7 5.3 5.4 5.5L4.5 6.4C5.5 8.2 6.8 9.5 8.6 10.5L9.5 9.6C9.7 9.3 10.1 9.2 10.4 9.4C11.1 9.8 11.9 10.1 12.7 10.2C13.1 10.3 12.5 10.2 12.5 10.2Z" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Call
+                  </a>
+                </div>
+              </div>`).join('')
+            : '<p class="muted" style="padding:20px 0">' + (activeFilter === 'All'
+              ? 'No featured doctors are currently listed. Choose a specialty to browse available doctors.'
+              : 'No specialists currently listed in this department.') + '</p>';
+        }
+
+        renderCards();
+        refreshFeatured();
+        window.addEventListener('focus', refreshFeatured);
+        window.addEventListener('pageshow', (event) => { if (event.persisted) refreshFeatured(); });
+
+        function setSpecialty(specialty) {
+          activeFilter = specialty;
+          mobileFilter.value = specialty;
+          document.querySelectorAll('#main-doc-filters [data-filter]').forEach(button => {
+            const active = button.dataset.filter === specialty;
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', active);
+          });
+          renderCards();
+        }
+        mobileFilter.onchange = () => setSpecialty(mobileFilter.value);
+        document.querySelectorAll('#main-doc-filters [data-filter]').forEach(button => {
+          button.setAttribute('aria-pressed', button.dataset.filter === activeFilter);
+          button.onclick = () => setSpecialty(button.dataset.filter);
+        });
+
+      } catch (e) {
+        box.innerHTML = '<div><p role="alert">We couldn’t load the doctor directory.</p>' +
+          '<button type="button" class="btn ghost small" id="retry-directory">Try again</button></div>';
+        document.getElementById('retry-directory').onclick = loadDirectory;
+      }
+    }
+    initializeHome();
+  </script>
+</body>
+</html>

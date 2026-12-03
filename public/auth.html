@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in or register | Helix Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=mobile-1">
+  <style>
+    /* ── Auth page split layout ───────────────────────────────────────────── */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{background:var(--bg);font-family:var(--sans)}
+
+    .auth-shell{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      min-height:100vh;
+    }
+
+    /* ── Left branding panel ─────────────────────────────────────────────── */
+    .auth-left{
+      background:var(--green);
+      color:#fff;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding:48px 52px;
+      position:relative;
+      overflow:hidden;
+    }
+    [data-theme="dark"] .auth-left{background:#24362e}
+    [data-theme="dark"] .auth-left::before,
+    [data-theme="dark"] .auth-left::after{display:none}
+
+    .auth-left::before{
+      content:'';
+      position:absolute;
+      top:-80px;right:-80px;
+      width:340px;height:340px;
+      border-radius:50%;
+      background:rgba(255,255,255,.06);
+      pointer-events:none;
+    }
+    .auth-left::after{
+      content:'';
+      position:absolute;
+      bottom:-60px;left:-60px;
+      width:260px;height:260px;
+      border-radius:50%;
+      background:rgba(255,255,255,.05);
+      pointer-events:none;
+    }
+
+    .auth-logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:#fff;
+    }
+    .auth-logo-text{
+      font-family:var(--serif);
+      font-size:1.4rem;
+      font-weight:600;
+      letter-spacing:-.01em;
+    }
+
+    .auth-left-body{
+      position:relative;
+      z-index:1;
+    }
+    .auth-tagline{
+      font-family:var(--serif);
+      font-size:2.4rem;
+      font-weight:600;
+      line-height:1.2;
+      margin:0 0 16px;
+    }
+    .auth-tagline span{
+      color:rgba(255,255,255,.65);
+    }
+    .auth-sub{
+      font-size:1rem;
+      opacity:.8;
+      margin:0 0 36px;
+      max-width:340px;
+      line-height:1.6;
+    }
+
+    .auth-features{
+      list-style:none;
+      margin:0;padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .auth-features li{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:.9375rem;
+      opacity:.9;
+    }
+    .auth-features li .feat-icon{
+      width:36px;height:36px;
+      background:rgba(255,255,255,.15);
+      border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      flex-shrink:0;
+    }
+
+    .auth-left-foot{
+      font-size:.8125rem;
+      opacity:.5;
+      position:relative;
+      z-index:1;
+    }
+
+    /* Medical illustration */
+    .auth-illustration{
+      margin:40px 0 32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* ── Right form panel ────────────────────────────────────────────────── */
+    .auth-right{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:48px 40px;
+      background:var(--bg);
+    }
+    .auth-theme-btn{
+      position:absolute;
+      top:24px;
+      right:28px;
+    }
+
+    .auth-form-box{
+      width:100%;
+      max-width:420px;
+    }
+
+    .auth-form-title{
+      font-family:var(--serif);
+      font-size:1.75rem;
+      font-weight:600;
+      color:var(--text);
+      margin:0 0 4px;
+    }
+    .auth-form-sub{
+      font-size:.9375rem;
+      color:var(--muted);
+      margin:0 0 28px;
+    }
+    .auth-form-sub a{
+      color:var(--green);
+      font-weight:600;
+      text-decoration:none;
+    }
+    .auth-form-sub a:hover{text-decoration:underline}
+
+    /* Tabs */
+    .auth-tabs{
+      display:flex;
+      border-bottom:2px solid var(--line);
+      margin-bottom:28px;
+      gap:0;
+    }
+    .auth-tab{
+      flex:1;
+      border:0;
+      background:transparent;
+      padding:12px 0;
+      font:600 .9375rem var(--sans);
+      color:var(--muted);
+      cursor:pointer;
+      position:relative;
+      transition:color .2s;
+    }
+    .auth-tab[aria-selected=true]{
+      color:var(--green);
+    }
+    .auth-tab[aria-selected=true]::after{
+      content:'';
+      position:absolute;
+      bottom:-2px;left:0;right:0;
+      height:2px;
+      background:var(--green);
+    }
+
+    /* Message */
+    .auth-msg{
+      border-radius:8px;
+      padding:12px 16px;
+      font-size:.9rem;
+      margin-bottom:16px;
+      display:none;
+    }
+    .auth-msg.err{
+      background:#fef2f2;
+      color:#b91c1c;
+      border:1px solid #fca5a5;
+      display:block;
+    }
+    .auth-msg.ok{
+      background:#f0fdf4;
+      color:#15803d;
+      border:1px solid #86efac;
+      display:block;
+    }
+
+    /* Fields */
+    .auth-field{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      margin-bottom:16px;
+    }
+    .auth-field label{
+      font-size:.8125rem;
+      font-weight:600;
+      color:var(--text2);
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+    .auth-field input,
+    .auth-field select{
+      border:1.5px solid var(--line);
+      border-radius:8px;
+      padding:11px 14px;
+      font:400 .9375rem var(--sans);
+      color:var(--text);
+      background:var(--surface);
+      transition:border-color .2s, box-shadow .2s;
+      outline:none;
+      width:100%;
+    }
+    .auth-field input:focus,
+    .auth-field select:focus{
+      border-color:var(--green);
+      box-shadow:0 0 0 3px rgba(26,86,50,.12);
+    }
+    .auth-field .hint{
+      font-size:.8125rem;
+      color:var(--muted);
+      margin-top:2px;
+    }
+
+    .auth-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:0 16px;
+    }
+    .auth-grid .auth-field.full{grid-column:1/-1}
+
+    /* Password strength bar */
+    .pw-bar{
+      height:3px;
+      border-radius:2px;
+      background:var(--line);
+      margin-top:6px;
+      overflow:hidden;
+    }
+    .pw-fill{
+      height:100%;
+      border-radius:2px;
+      width:0%;
+      transition:width .3s, background .3s;
+    }
+
+    /* Medical details disclosure */
+    .auth-details{
+      margin-bottom:16px;
+    }
+    .auth-details summary{
+      cursor:pointer;
+      font-size:.875rem;
+      font-weight:600;
+      color:var(--green);
+      list-style:none;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin-bottom:0;
+      padding:10px 0;
+      border-top:1px solid var(--line);
+      border-bottom:1px solid var(--line);
+      user-select:none;
+    }
+    .auth-details[open] summary{
+      border-bottom:none;
+    }
+    .auth-details summary::before{
+      content:'▶';
+      font-size:.65rem;
+      transition:transform .2s;
+      display:inline-block;
+    }
+    .auth-details[open] summary::before{
+      transform:rotate(90deg);
+    }
+    .auth-details .auth-grid{
+      padding:16px 0 4px;
+    }
+
+    /* Submit button */
+    .auth-submit{
+      width:100%;
+      padding:14px;
+      border-radius:8px;
+      border:0;
+      background:var(--green);
+      color:#fff;
+      font:700 1rem var(--sans);
+      cursor:pointer;
+      transition:background .2s, transform .1s;
+      margin-top:4px;
+      letter-spacing:.01em;
+    }
+    .auth-submit:hover{background:var(--green-dark)}
+    .auth-submit:active{transform:scale(.98)}
+
+    /* Divider */
+    .auth-divider{
+      text-align:center;
+      color:var(--muted);
+      font-size:.8125rem;
+      margin:20px 0;
+      position:relative;
+    }
+    .auth-divider::before{
+      content:'';
+      position:absolute;
+      top:50%;left:0;right:0;
+      height:1px;
+      background:var(--line);
+    }
+    .auth-divider span{
+      background:var(--bg);
+      padding:0 10px;
+      position:relative;
+    }
+
+    /* Back to site link */
+    .auth-back{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      font-size:.875rem;
+      color:var(--muted);
+      text-decoration:none;
+      margin-top:24px;
+      transition:color .2s;
+    }
+    .auth-back:hover{color:var(--green)}
+
+    @media(min-width:881px){
+      .auth-shell:has(#register:not([hidden])) .auth-left{padding:24px 36px}
+      .auth-shell:has(#register:not([hidden])) .auth-illustration{display:none}
+      .auth-right:has(#register:not([hidden])){padding:24px 36px}
+      .auth-form-box:has(#register:not([hidden])){max-width:590px}
+      .auth-form-box:has(#register:not([hidden])) .auth-tabs{margin-bottom:12px}
+      .auth-form-box:has(#register:not([hidden])) .auth-tab{padding:8px 0}
+      .auth-form-box:has(#register:not([hidden])) .auth-back{margin-top:10px}
+      #register .auth-form-sub{margin-bottom:12px}
+      #register > .auth-grid > .auth-field.full{grid-column:auto}
+      #register .auth-field{gap:3px;margin-bottom:8px}
+      #register .auth-field :is(input,select){padding:7px 10px}
+      #register .auth-details{margin-bottom:8px}
+      #register .auth-details summary{padding:5px 0}
+      #register .auth-details .auth-grid{padding:5px 0 0}
+      #register .auth-submit{padding:9px}
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────────────── */
+    @media(max-width:800px){
+      .auth-shell{grid-template-columns:1fr}
+      .auth-left{display:none}
+      .auth-right{padding:40px 24px;justify-content:flex-start;padding-top:60px}
+    }
+    @media(max-width:540px){
+      .auth-right{padding:58px 16px 24px}
+      .auth-right :is(input,select){min-width:0;font-size:16px}
+    }
+  </style>
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- ══ LEFT BRANDING PANEL ══════════════════════════════════════════════ -->
+  <aside class="auth-left">
+    <a class="auth-logo" href="/">
+      <!-- Helix DNA logo -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="rgba(255,255,255,0.15)"/>
+        <path d="M12 10C12 10 16 12 18 14C20 16 24 18 24 18C24 18 20 20 18 22C16 24 12 26 12 26" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M24 10C24 10 20 12 18 14C16 16 12 18 12 18C12 18 16 20 18 22C20 24 24 26 24 26" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="12" cy="14" r="1.5" fill="white"/>
+        <circle cx="24" cy="22" r="1.5" fill="white"/>
+        <circle cx="18" cy="18" r="1.5" fill="rgba(255,255,255,0.7)"/>
+      </svg>
+      <span class="auth-logo-text">Helix Hospital</span>
+    </a>
+
+    <div class="auth-left-body">
+      <!-- SVG medical illustration -->
+      <div class="auth-illustration">
+        <svg width="220" height="180" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+          <!-- Doctor figure outline -->
+          <ellipse cx="110" cy="165" rx="70" ry="12" fill="rgba(255,255,255,0.06)"/>
+          <!-- White coat body -->
+          <rect x="82" y="90" width="56" height="70" rx="10" fill="rgba(255,255,255,0.18)"/>
+          <!-- Head -->
+          <circle cx="110" cy="72" r="22" fill="rgba(255,255,255,0.22)"/>
+          <!-- Stethoscope -->
+          <path d="M96 112 C96 112 92 118 92 124 C92 132 100 136 108 134 C116 132 120 126 120 118 C120 114 118 112 116 112" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="92" cy="124" r="5" fill="rgba(255,255,255,0.4)" stroke="rgba(255,255,255,0.6)" stroke-width="1.5"/>
+          <!-- Clipboard -->
+          <rect x="122" y="100" width="30" height="38" rx="5" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+          <rect x="130" y="96" width="14" height="6" rx="3" fill="rgba(255,255,255,0.4)"/>
+          <line x1="127" y1="112" x2="147" y2="112" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="127" y1="119" x2="145" y2="119" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="127" y1="126" x2="142" y2="126" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Cross icon on coat -->
+          <rect x="104" y="98" width="12" height="12" rx="3" fill="rgba(255,255,255,0.3)"/>
+          <line x1="110" y1="100.5" x2="110" y2="107.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="106.5" y1="104" x2="113.5" y2="104" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Floating badge: 25+ years -->
+          <rect x="148" y="55" width="62" height="30" rx="8" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <text x="179" y="69" text-anchor="middle" fill="white" font-size="11" font-family="sans-serif" font-weight="700">25+ Years</text>
+          <text x="179" y="80" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="8.5" font-family="sans-serif">Trusted Care</text>
+          <!-- Floating badge: patients -->
+          <rect x="12" y="75" width="58" height="30" rx="8" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <text x="41" y="88" text-anchor="middle" fill="white" font-size="11" font-family="sans-serif" font-weight="700">20K+</text>
+          <text x="41" y="99" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="8.5" font-family="sans-serif">Patients</text>
+        </svg>
+      </div>
+
+      <h1 class="auth-tagline">Your health.<br><span>Your time.</span></h1>
+      <p class="auth-sub">Book appointments with top specialists — no waiting rooms, no phone queues.</p>
+
+      <ul class="auth-features">
+        <li>
+          <div class="feat-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="white" stroke-width="1.6"/><path d="M3 8h14M7 2v3M13 2v3" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          Book any slot up to 7 days ahead
+        </li>
+        <li>
+          <div class="feat-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.6"/><path d="M10 6v4l2.5 2.5" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          Free cancellation up to 24 hrs before
+        </li>
+        <li>
+          <div class="feat-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M5 10l3 3 7-7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.6"/></svg>
+          </div>
+          Instant appointment slip on booking
+        </li>
+        <li>
+          <div class="feat-icon">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2C7 2 4 4.5 4 7.5C4 11.5 10 18 10 18C10 18 16 11.5 16 7.5C16 4.5 13 2 10 2Z" stroke="white" stroke-width="1.6"/><circle cx="10" cy="7.5" r="2" fill="white"/></svg>
+          </div>
+          10+ specialist departments
+        </li>
+      </ul>
+    </div>
+
+    <p class="auth-left-foot">Helix Hospital &mdash; Portfolio project. All data is demo only.</p>
+  </aside>
+
+  <!-- ══ RIGHT FORM PANEL ═════════════════════════════════════════════════ -->
+  <div class="auth-right">
+    <button type="button" class="theme-toggle auth-theme-btn" aria-label="Toggle dark mode"></button>
+    <div class="auth-form-box">
+
+      <!-- Mobile logo (shown only on small screens) -->
+      <a href="/" style="display:none" id="mobile-logo" class="auth-logo" style="margin-bottom:28px;color:var(--green)">
+        <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="var(--green)"/>
+          <path d="M12 10C12 10 16 12 18 14C20 16 24 18 24 18C24 18 20 20 18 22C16 24 12 26 12 26" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M24 10C24 10 20 12 18 14C16 16 12 18 12 18C12 18 16 20 18 22C20 24 24 26 24 26" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="auth-logo-text" style="color:var(--green)">Helix Hospital</span>
+      </a>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab" role="tab" id="tab-login" aria-selected="true">Log in</button>
+        <button class="auth-tab" role="tab" id="tab-register" aria-selected="false">Create account</button>
+      </div>
+
+      <div class="auth-msg" id="msg" role="alert"></div>
+
+      <!-- ── LOGIN FORM ─────────────────────────────────────────────────── -->
+      <form id="login" novalidate>
+        <h2 class="auth-form-title">Welcome back</h2>
+        <p class="auth-form-sub">New to Helix? <a href="#register" id="go-register">Create a free account</a></p>
+
+        <div class="auth-field">
+          <label for="l-email">Email address</label>
+          <input id="l-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="auth-field">
+          <label for="l-pass">Password</label>
+          <input id="l-pass" type="password" autocomplete="current-password" placeholder="Your password" required>
+        </div>
+
+        <button class="auth-submit" type="submit">Log in &rarr;</button>
+
+        <div class="auth-divider"><span>Demo credentials</span></div>
+        <div style="background:var(--green-tint);border-radius:8px;padding:12px 14px;font-size:.8125rem;color:var(--text2);line-height:1.6;">
+          <strong style="color:var(--green)">Patient:</strong> ravi@example.com &nbsp;/&nbsp; Patient@123<br>
+          <a href="/admin/">Staff sign-in</a>
+        </div>
+      </form>
+
+      <!-- ── REGISTER FORM ──────────────────────────────────────────────── -->
+      <form id="register" novalidate hidden>
+        <h2 class="auth-form-title">Create account</h2>
+        <p class="auth-form-sub">Already registered? <a href="#" id="go-login">Log in here</a></p>
+
+        <div class="auth-grid">
+          <div class="auth-field full">
+            <label for="r-name">Full name</label>
+            <input id="r-name" autocomplete="name" placeholder="Dr. / Mr. / Ms. Your Name" required>
+          </div>
+          <div class="auth-field">
+            <label for="r-dob">Date of birth</label>
+            <input id="r-dob" type="date" required>
+          </div>
+          <div class="auth-field">
+            <label for="r-gender">Gender</label>
+            <select id="r-gender" required>
+              <option value="">Choose&hellip;</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other / Prefer not to say</option>
+            </select>
+          </div>
+          <div class="auth-field">
+            <label for="r-phone">Phone number</label>
+            <input id="r-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+          </div>
+          <div class="auth-field">
+            <label for="r-email">Email address</label>
+            <input id="r-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <div class="auth-field full">
+            <label for="r-pass">Password</label>
+            <input id="r-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <div class="pw-bar"><div class="pw-fill" id="pw-fill"></div></div>
+            <span class="hint">Mix of uppercase, lowercase, number & symbol.</span>
+          </div>
+        </div>
+
+        <details class="auth-details">
+          <summary>Additional details <span style="font-weight:400;opacity:.6">(optional)</span></summary>
+          <div class="auth-grid">
+            <div class="auth-field">
+              <label for="r-blood">Blood group</label>
+              <select id="r-blood">
+                <option value="">Not sure</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </div>
+            <div class="auth-field">
+              <label for="r-emerg">Emergency contact</label>
+              <input id="r-emerg" placeholder="Name &amp; phone">
+            </div>
+            <div class="auth-field">
+              <label for="r-allergies">Known allergies</label>
+              <input id="r-allergies" placeholder="e.g. Penicillin, latex…">
+            </div>
+            <div class="auth-field">
+              <label for="r-address">Home address</label>
+              <input id="r-address" autocomplete="street-address" placeholder="City, State">
+            </div>
+          </div>
+        </details>
+
+        <button class="auth-submit" type="submit">Create account &rarr;</button>
+      </form>
+
+      <a class="auth-back" href="/">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to main site
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script src="/js/common.js?v=recovery-1"></script>
+<script>
+  // Redirect if already logged in
+  const doctorId = new URLSearchParams(location.search).get('doctor');
+  const destination = (role) =>
+    role === 'patient' && /^[1-9]\d*$/.test(doctorId || '')
+      ? '/app.html#book/' + doctorId
+      : home(role);
+  if (session.get()) location.href = destination(session.get().role);
+
+  const $ = (id) => document.getElementById(id);
+  const msg = (text, kind) => {
+    const el = $('msg');
+    el.textContent = text;
+    el.className = 'auth-msg' + (kind ? ' ' + kind : '');
+  };
+
+  function show(which) {
+    $('login').hidden = which !== 'login';
+    $('register').hidden = which !== 'register';
+    $('tab-login').setAttribute('aria-selected', which === 'login');
+    $('tab-register').setAttribute('aria-selected', which === 'register');
+    msg('');
+    history.replaceState(null, '', location.pathname + location.search + (which === 'register' ? '#register' : ''));
+  }
+
+  $('tab-login').onclick = () => show('login');
+  $('tab-register').onclick = () => show('register');
+  $('go-register').onclick = (e) => { e.preventDefault(); show('register'); };
+  $('go-login').onclick = (e) => { e.preventDefault(); show('login'); };
+  show(location.hash === '#register' ? 'register' : 'login');
+
+  // Password strength meter
+  $('r-pass').addEventListener('input', function() {
+    const v = this.value;
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const fill = $('pw-fill');
+    const colors = ['','#ef4444','#f59e0b','#22c55e','#15803d'];
+    fill.style.width = (score * 25) + '%';
+    fill.style.background = colors[score] || '';
+  });
+
+  async function signIn(email, password) {
+    const credentials = { email, password };
+    let r;
+    try {
+      r = await api('POST', '/auth/patient/login', credentials);
+    } catch (error) {
+      if (error.status !== 404) throw error;
+      r = await api('POST', '/auth/login', credentials);
+    }
+    if (r.role !== 'patient') throw new Error('Use Staff sign-in for an administrator account.');
+    session.set({ token: r.token, role: r.role, name: r.name });
+    location.href = destination('patient');
+  }
+
+  $('login').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Logging in…'; btn.disabled = true;
+    try { await signIn($('l-email').value.trim(), $('l-pass').value); }
+    catch (err) { msg(err.message, 'err'); btn.textContent = 'Log in →'; btn.disabled = false; }
+  };
+
+  $('register').onsubmit = async (e) => {
+    e.preventDefault();
+    const email = $('r-email').value.trim(), password = $('r-pass').value;
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Creating account…'; btn.disabled = true;
+    try {
+      await api('POST', '/auth/register', {
+        email, password, name: $('r-name').value.trim(), dob: $('r-dob').value,
+        gender: $('r-gender').value, phone: $('r-phone').value.trim(),
+        address: $('r-address').value.trim(), blood_group: $('r-blood').value,
+        emergency_contact: $('r-emerg').value.trim(), allergies: $('r-allergies').value.trim(),
+      });
+    } catch (err) {
+      btn.textContent = 'Create account →'; btn.disabled = false;
+      msg(err.message + (!err.status || err.status === 409 || err.status >= 500
+        ? ' If you already have an account, use the Log in tab.' : ''), 'err');
+      return;
+    }
+    btn.textContent = 'Create account →'; btn.disabled = false;
+    show('login');
+    $('l-email').value = email;
+    msg('Account created. Signing you in…', 'ok');
+    const loginButton = $('login').querySelector('button[type=submit]');
+    loginButton.disabled = true;
+    try { await signIn(email, password); }
+    catch (err) { msg('Your account was created. Please log in. ' + err.message, 'err'); }
+    finally { loginButton.disabled = false; }
+  };
+</script>
+</body>
+</html>
