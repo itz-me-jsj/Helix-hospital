@@ -656,3 +656,4 @@ if (require.main === module) {
 }
 module.exports = patientSite;
 module.exports.adminSite = adminSite;
+module.exports.api = app;
